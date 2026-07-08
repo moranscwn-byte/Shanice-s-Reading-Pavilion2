@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<!-- saved from url=(0079)file:///C:/Users/Shanice/OneDrive/Desktop/Shanice-s-Reading-Pavilion/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanice's Reading Pavilion</title>
+    <style>
+        /* --- Matching Theme Palette --- */
+        :root {
+            --theme-bg: #fff5f6;          
+            --panel-bg: #ffffff;          
+            --text-label: #5d468b;        
+            --input-bg: #fbf5fa;          
+            --text-placeholder: #a89cb8;  
+            --text-dark: #3a2d52;         
+            --accent-pink: #fcaeb9;       
+            --btn-active-pink: #fbc6ce;   
+            --accent-green: #2bb371;      
+            --btn-green-bg: #e1f7ec;      
+            --border-muted: #f2eaf5;      
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--theme-bg);
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Custom Title Header --- */
+        .pavilion-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .pavilion-header h1 {
+            font-size: 2.2rem;
+            color: #b03e54;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0px #ffffff, 2px 2px 0px rgba(93, 70, 139, 0.1);
+            margin-bottom: 5px;
+        }
+
+        .pavilion-header p {
+            font-size: 0.95rem;
+            color: var(--text-placeholder);
+            font-style: italic;
+        }
+
+        /* --- Two-Column Dashboard Layout --- */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            width: 100%;
+            align-items: start;
+        }
+
+        @media (max-width: 1050px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-card {
+            background-color: var(--panel-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(93, 70, 139, 0.03);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-label);
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Form Fields & Grid Systems --- */
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        
+        .input-field { display: flex; flex-direction: column; }
+        
+        .field-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-label);
+            margin-bottom: 6px;
+        }
+
+        .field-sublabel {
+            font-size: 0.78rem;
+            color: var(--text-placeholder);
+            font-style: italic;
+            margin-top: -2px;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], input[type="date"], input[type="password"], select, textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background-color: #ffffff;
+            border-color: #e3d3e8;
+            box-shadow: 0 0 0 3px rgba(93, 70, 139, 0.04);
+        }
+
+        /* --- Buttons --- */
+        .btn-green-action {
+            background-color: var(--btn-green-bg);
+            color: var(--accent-green);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-green-action:hover { background-color: #d2f2e1; }
+
+        .btn-main-submit {
+            background-color: #ffe3e7;
+            color: #9c3b6c;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-main-submit:hover { background-color: var(--btn-active-pink); }
+
+        .btn-blue-action {
+            background-color: #e2f0fc;
+            color: #2e6fa6;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-blue-action:hover { background-color: #d0e6fb; }
+
+        /* --- Reading List Subsections Architecture --- */
+        .list-subsection-heading {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #b03e54;
+            background-color: #ffeef1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin: 15px 0 10px 0;
+            display: inline-block;
+        }
+        .sub-tbr { color: #2e6fa6; background-color: #e2f0fc; }
+        .sub-completed { color: #2bb371; background-color: #e1f7ec; }
+
+        .shelf-sub-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .novel-list-card {
+            display: flex;
+            gap: 16px;
+            background: var(--input-bg);
+            border-radius: 14px;
+            padding: 14px;
+            position: relative;
+            border: 1px solid #f6edf7;
+        }
+
+        .novel-list-cover {
+            width: 75px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #ebdbe8;
+        }
+
+        .novel-list-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .novel-list-title { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); padding-right: 60px; }
+        .novel-list-author { font-size: 0.85rem; color: var(--text-label); font-style: italic; }
+        
+        .meta-badges-row { display: flex; gap: 6px; margin-top: 2px; }
+        .shelf-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            background-color: #ffffff;
+            border: 1px solid #f2eaf5;
+            color: var(--text-label);
+        }
+
+        .novel-tags-display { font-size: 0.8rem; color: var(--text-placeholder); margin-top: 2px; }
+        .novel-quotes-block {
+            margin-top: 6px;
+            border-left: 2px solid var(--accent-pink);
+            padding-left: 8px;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #55446e;
+        }
+
+        /* Card Management Triggers */
+        .card-management-group {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-card-action {
+            border: none;
+            cursor: pointer;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            transition: opacity 0.2s;
+        }
+        .btn-card-action:hover { opacity: 0.8; }
+        .btn-card-edit { background-color: #e2f0fc; color: #2e6fa6; }
+        .btn-card-purge { background-color: #ffe3e5; color: #d94152; }
+
+        .quote-row-container { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+        .quote-row-container .btn-remove-row { background-color: #ffe3e5; color: #d94152; border: none; cursor: pointer; width: 34px; height: 34px; border-radius: 8px; font-weight: 700; }
+
+        /* --- Master Rankings Tier Blocks --- */
+        .ranking-tier-box {
+            background: var(--input-bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid #f2eaf5;
+        }
+        .ranking-tier-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-label);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .ranking-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ranking-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            width: 15px;
+        }
+
+        /* --- Rant Space Metadata Layout --- */
+        .panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border-muted); padding-bottom: 12px; margin-bottom: 15px;
+        }
+        .user-profile-display { display: flex; align-items: center; gap: 10px; }
+        .profile-emoji { font-size: 1.3rem; background: #fff0f2; padding: 6px; border-radius: 10px; line-height: 1; }
+        .display-nickname { font-weight: 700; font-size: 0.95rem; }
+        .display-username { font-size: 0.8rem; color: var(--text-placeholder); }
+        
+        .profile-edit-drawer {
+            display: none; background: #fdfafc; border: 1px dashed #e3d3e8; border-radius: 12px; padding: 12px; margin-bottom: 15px;
+        }
+        .drawer-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+        .drawer-btn { padding: 4px 10px; font-size: 0.8rem; font-weight: 600; border-radius: 6px; border: none; cursor: pointer; }
+        .drawer-save { background-color: #ffe3e7; color: #9c3b6c; }
+        .drawer-cancel { background-color: #f0ebf2; color: var(--text-label); }
+
+        .rant-feed-container { max-height: 380px; overflow-y: auto; margin-top: 15px; }
+        .rant-post-card { background: #ffffff; border: 1px solid #f6edf7; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+        .rant-post-meta { font-size: 0.75rem; color: var(--text-placeholder); margin-top: 6px; text-align: right; }
+        .post-avatar-tag { font-size: 1.05rem; margin-right: 4px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= DASHBOARD MAIN HEADER ================= -->
+    <div class="pavilion-header">
+        <h1>Shanice's Reading Pavilion</h1>
+        <p>The Ultimate Danmei Master Database &amp; Archives</p>
+    </div>
+
+    <!-- ================= NEW FEATURE: CROSS-DEVICE ACCOUNT SYNC SYSTEM ================= -->
+    <div class="section-card" style="max-width: 1400px; width: 100%; margin-bottom: 30px; border: 2px solid var(--accent-pink);">
+        <div class="section-title" style="color: #b03e54; border-bottom: 1px solid var(--accent-pink);">🔑 Pavilion Local Session &amp; Inter-Device Sync Hub</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div>
+                <span class="field-label" style="color: #b03e54;">🔒 Step 1: Secure Local Device Lock</span>
+                <p class="field-sublabel" style="margin-bottom: 12px;">Lock your local session profile on this machine to secure changes.</p>
+                <div class="form-grid-2">
+                    <input type="text" id="sync-user" placeholder="Create Pavilion Username...">
+                    <input type="password" id="sync-pass" placeholder="Create Device Token / PIN...">
+                </div>
+                <button type="button" class="btn-main-submit" id="btn-lock-session" style="margin-top: 5px;">Secure Account Profile</button>
+                <span id="session-badge-status" style="margin-left: 10px; font-size: 0.85rem; font-weight: 700; color: var(--text-placeholder);">Active Session: kittywanning ✅</span>
+            </div>
+            <div>
+                <span class="field-label" style="color: #2e6fa6;">🔄 Step 2: Cross-Device Database Sync Pipeline</span>
+                <p class="field-sublabel" style="margin-bottom: 12px;">Copy this backup pass-token from your laptop and paste it into your phone to force-sync your lists completely.</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button type="button" class="btn-blue-action" id="btn-export-cloud" style="flex: 1;">📤 Export Laptop Sync Package</button>
+                    <button type="button" class="btn-blue-action" id="btn-import-cloud" style="flex: 1; background-color: var(--btn-green-bg); color: var(--accent-green);">📥 Sync Package Onto Phone</button>
+                </div>
+                <input type="text" id="cloud-sync-string" placeholder="Paste your Cross-Device Sync token code layout string right here...">
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        
+        <!-- ================= LEFT COLUMN ================= -->
+        <div>
+            <!-- Section 1: Add/Edit Novel Form Box -->
+            <div class="section-card">
+                <div class="section-title" id="form-header-title">🗂️ Add New Novel Entry</div>
+                <form id="novel-master-form">
+                    <input type="hidden" id="edit-target-id" value="">
+
+                    <div class="form-grid-3">
+                        <div class="input-field">
+                            <label class="field-label">Novel Title</label>
+                            <input type="text" id="novel-title" required="" placeholder="e.g., Grandmaster of Demonic Cultivation">
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">Author</label>
+                            <input type="text" id="novel-author" required="" placeholder="e.g., MXTX">
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">Cover Image URL</label>
+                            <input type="text" id="novel-cover" placeholder="Paste image link here...">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="input-field">
+                            <label class="field-label">Reading Status</label>
+                            <select id="novel-status">
+                                <option value="Reading">Reading</option>
+                                <option value="TBR">To Be Read (TBR)</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">Current Chapter</label>
+                            <input type="text" id="novel-chapter" value="0">
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">My Rating</label>
+                            <select id="novel-rating">
+                                <option value="">No Rating Yet</option>
+                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+                                <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+                                <option value="⭐⭐⭐">⭐⭐⭐</option>
+                                <option value="⭐⭐">⭐⭐</option>
+                                <option value="⭐">⭐</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="input-field">
+                            <label class="field-label">Date Started</label>
+                            <input type="date" id="novel-start">
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">Date Finished</label>
+                            <input type="date" id="novel-finish">
+                        </div>
+                        <div></div>
+                    </div>
+
+                    <div class="input-field">
+                        <label class="field-label">Novel Tags / Tropes</label>
+                        <span class="field-sublabel">Separate with commas (e.g., slowburn, mutual devotion)</span>
+                        <input type="text" id="novel-tags" placeholder="reincarnation, historical, angst...">
+                    </div>
+
+                    <div class="input-field" style="margin-top: 12px;">
+                        <label class="field-label">Favorite Quotes</label>
+                        <div id="quotes-wrapper-box"><div class="quote-row-container"><input type="text" class="quote-input-row" placeholder="Enter an amazing line..."><button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button></div></div>
+                        <button type="button" class="btn-green-action" id="add-quote-row-btn">+ Add Quote Row</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn-main-submit" id="form-submit-btn">Save Novel Entry</button>
+                        <button type="button" class="btn-main-submit" id="cancel-edit-btn" style="background:#f0ebf2; color:var(--text-label); display:none;">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Section 2: Reading Lists With Segmented Subsections -->
+            <div class="section-card">
+                <div class="section-title">📚 My Reading List Shelf</div>
+                
+                <div class="list-subsection-heading sub-reading">📖 Currently Reading</div>
+                <div class="shelf-sub-container" id="shelf-reading"><div class="novel-list-card">
+                    <img class="novel-list-cover" src="./Shanice&#39;s Reading Pavilion_files/photo-1543002588-bfa74002ed7e" onerror="this.src=&#39;https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150&#39;">
+                    <div class="novel-list-details">
+                        <div class="novel-list-title">d</div>
+                        <div class="novel-list-author">by d</div>
+                        <div class="meta-badges-row">
+                            <span class="shelf-badge">Ch. 0</span>
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="card-management-group">
+                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(1783489498422)">✏️</button>
+                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(1783489498422)">×</button>
+                    </div>
+                </div></div>
+
+                <div class="list-subsection-heading sub-tbr">⏳ To Be Read (TBR)</div>
+                <div class="shelf-sub-container" id="shelf-tbr"><p class="field-sublabel">TBR list empty.</p></div>
+
+                <div class="list-subsection-heading sub-completed">✅ Finished / Completed</div>
+                <div class="shelf-sub-container" id="shelf-completed"><p class="field-sublabel">No completed entries loaded yet.</p></div>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT COLUMN ================= -->
+        <div>
+            <!-- Section 3: Update Master Rankings Panel -->
+            <div class="section-card">
+                <div class="section-title">🏆 Update Master Rankings</div>
+                
+                <div class="ranking-tier-box">
+                    <div class="ranking-tier-title">Top 5 Novels</div>
+                    <div id="tier-novels-container"><div class="ranking-input-row">
+                    <span class="ranking-num">1</span>
+                    <input type="text" class="rank-input-novel" data-index="0" value="" placeholder="Tier assignment 1...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">2</span>
+                    <input type="text" class="rank-input-novel" data-index="1" value="" placeholder="Tier assignment 2...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">3</span>
+                    <input type="text" class="rank-input-novel" data-index="2" value="" placeholder="Tier assignment 3...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">4</span>
+                    <input type="text" class="rank-input-novel" data-index="3" value="" placeholder="Tier assignment 4...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">5</span>
+                    <input type="text" class="rank-input-novel" data-index="4" value="" placeholder="Tier assignment 5...">
+                </div></div>
+                </div>
+
+                <div class="ranking-tier-box">
+                    <div class="ranking-tier-title">Top 5 Favorite Shous</div>
+                    <div id="tier-shous-container"><div class="ranking-input-row">
+                    <span class="ranking-num">1</span>
+                    <input type="text" class="rank-input-shou" data-index="0" value="" placeholder="Tier assignment 1...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">2</span>
+                    <input type="text" class="rank-input-shou" data-index="1" value="" placeholder="Tier assignment 2...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">3</span>
+                    <input type="text" class="rank-input-shou" data-index="2" value="" placeholder="Tier assignment 3...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">4</span>
+                    <input type="text" class="rank-input-shou" data-index="3" value="" placeholder="Tier assignment 4...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">5</span>
+                    <input type="text" class="rank-input-shou" data-index="4" value="" placeholder="Tier assignment 5...">
+                </div></div>
+                </div>
+
+                <div class="ranking-tier-box">
+                    <div class="ranking-tier-title">Top 5 Favorite Gongs</div>
+                    <div id="tier-gongs-container"><div class="ranking-input-row">
+                    <span class="ranking-num">1</span>
+                    <input type="text" class="rank-input-gong" data-index="0" value="" placeholder="Tier assignment 1...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">2</span>
+                    <input type="text" class="rank-input-gong" data-index="1" value="" placeholder="Tier assignment 2...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">3</span>
+                    <input type="text" class="rank-input-gong" data-index="2" value="" placeholder="Tier assignment 3...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">4</span>
+                    <input type="text" class="rank-input-gong" data-index="3" value="" placeholder="Tier assignment 4...">
+                </div><div class="ranking-input-row">
+                    <span class="ranking-num">5</span>
+                    <input type="text" class="rank-input-gong" data-index="4" value="" placeholder="Tier assignment 5...">
+                </div></div>
+                </div>
+                
+                <button type="button" class="btn-main-submit" id="save-rankings-btn" style="width:100%; margin-top:5px;">💾 Save Standings</button>
+            </div>
+
+            <!-- Section 4: Live Rant Space Hub -->
+            <div class="section-card">
+                <div class="panel-header">
+                    <div class="user-profile-display">
+                        <span class="profile-emoji" id="rant-avatar">🌸</span>
+                        <div>
+                            <div class="display-nickname" id="rant-nickname">Danmei Lover</div>
+                            <div class="display-username" id="rant-username">@cultivator_reading</div>
+                        </div>
+                    </div>
+                    <button type="button" style="background:none; border:none; cursor:pointer; font-size:1.1rem;" id="toggle-profile-btn">⚙️</button>
+                </div>
+
+                <!-- Hidden Profile Drawer -->
+                <div class="profile-edit-drawer" id="profile-drawer">
+                    <div class="form-grid-2">
+                        <div class="input-field">
+                            <label class="field-label">Edit Nickname</label>
+                            <input type="text" id="edit-nickname-input">
+                        </div>
+                        <div class="input-field">
+                            <label class="field-label">Edit Username</label>
+                            <input type="text" id="edit-username-input">
+                        </div>
+                    </div>
+                    <div class="input-field" style="margin-bottom: 12px;">
+                        <label class="field-label">Select Theme Avatar</label>
+                        <select id="edit-avatar-select">
+                            <option value="🌸">🌸 Haitang Flower / Begonia</option>
+                            <option value="🌹">🌹 Rose</option>
+                            <option value="🌺">🌺 Hibiscus</option>
+                            <option value="🌻">🌻 Sunflower</option>
+                            <option value="🌷">🌷 Tulip</option>
+                            <option value="🐺">🐺 Husky Head</option>
+                            <option value="🐱">🐱 White Cat Head</option>
+                        </select>
+                    </div>
+                    <div class="drawer-actions">
+                        <button type="button" class="drawer-btn drawer-save" id="save-profile-btn">Save</button>
+                        <button type="button" class="drawer-btn drawer-cancel" id="cancel-profile-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <form id="rant-submission-form">
+                    <div class="input-field">
+                        <label class="field-label">Spill Your Brainrot / Updates</label>
+                        <textarea id="rant-textarea" rows="3" required="" placeholder="Scream about chapter updates or character dynamics..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-green-action" style="margin-top:8px;">+ Publish Rant</button>
+                </form>
+
+                <div class="rant-feed-container" id="rant-feed-display"><p class="field-sublabel" style="text-align:center; margin-top:20px;">Timeline quiet. Sound off above!</p></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- --- JAVASCRIPT SYSTEM ENGINE --- -->
+    <script>
+        // --- Storage Hooks ---
+        let novelStorage = JSON.parse(localStorage.getItem('novels')) || [];
+        let rantStorage = JSON.parse(localStorage.getItem('rants')) || [];
+        let rankingsStorage = JSON.parse(localStorage.getItem('master_rankings')) || { novels: [], shous: [], gongs: [] };
+
+        // --- DOM Elements Setup ---
+        const formHeaderTitle = document.getElementById('form-header-title');
+        const formSubmitBtn = document.getElementById('form-submit-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const editTargetId = document.getElementById('edit-target-id');
+
+        const quotesWrapperBox = document.getElementById('quotes-wrapper-box');
+        const addQuoteRowBtn = document.getElementById('add-quote-row-btn');
+        const novelMasterForm = document.getElementById('novel-master-form');
+        
+        const shelfReading = document.getElementById('shelf-reading');
+        const shelfTbr = document.getElementById('shelf-tbr');
+        const shelfCompleted = document.getElementById('shelf-completed');
+
+        const tierNovelsContainer = document.getElementById('tier-novels-container');
+        const tierShousContainer = document.getElementById('tier-shous-container');
+        const tierGongsContainer = document.getElementById('tier-gongs-container');
+        const saveRankingsBtn = document.getElementById('save-rankings-btn');
+
+        const toggleProfileBtn = document.getElementById('toggle-profile-btn');
+        const profileDrawer = document.getElementById('profile-drawer');
+        const saveProfileBtn = document.getElementById('save-profile-btn');
+        const cancelProfileBtn = document.getElementById('cancel-profile-btn');
+        const rantAvatar = document.getElementById('rant-avatar');
+        const rantNickname = document.getElementById('rant-nickname');
+        const rantUsername = document.getElementById('rant-username');
+        const editNicknameInput = document.getElementById('edit-nickname-input');
+        const editUsernameInput = document.getElementById('edit-username-input');
+        const editAvatarSelect = document.getElementById('edit-avatar-select');
+        const rantSubmissionForm = document.getElementById('rant-submission-form');
+        const rantTextarea = document.getElementById('rant-textarea');
+        const rantFeedDisplay = document.getElementById('rant-feed-display');
+
+        // --- Sync DOM Links ---
+        const syncUser = document.getElementById('sync-user');
+        const syncPass = document.getElementById('sync-pass');
+        const btnLockSession = document.getElementById('btn-lock-session');
+        const sessionBadgeStatus = document.getElementById('session-badge-status');
+        const btnExportCloud = document.getElementById('btn-export-cloud');
+        const btnImportCloud = document.getElementById('btn-import-cloud');
+        const cloudSyncString = document.getElementById('cloud-sync-string');
+
+        // --- SYNC INTERACTION ARCHITECTURE ---
+        // Profile Authorization Setup
+        if(localStorage.getItem('pavilion_user')) {
+            sessionBadgeStatus.textContent = `Active Session: ${localStorage.getItem('pavilion_user')} ✅`;
+            syncUser.value = localStorage.getItem('pavilion_user');
+            syncPass.value = "******";
+        }
+
+        btnLockSession.addEventListener('click', () => {
+            const u = syncUser.value.trim();
+            const p = syncPass.value.trim();
+            if(!u || !p) { alert("Please type an account username and secure security token pin code."); return; }
+            localStorage.setItem('pavilion_user', u);
+            sessionBadgeStatus.textContent = `Active Session: ${u} ✅`;
+            alert(`Account Profile successfully secured locally on this device as "${u}"!`);
+        });
+
+        // Pack entire localstorage scope ecosystem package to pass around device bounds securely
+        btnExportCloud.addEventListener('click', () => {
+            const payload = {
+                novels: novelStorage,
+                rants: rantStorage,
+                rankings: rankingsStorage,
+                userNickname: localStorage.getItem('userNickname'),
+                userUsername: localStorage.getItem('userUsername'),
+                userAvatar: localStorage.getItem('userAvatar'),
+                pavilionUser: localStorage.getItem('pavilion_user')
+            };
+            // Compress database schema array elements into safe Base64 string transfer data block
+            const dataString = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            cloudSyncString.value = dataString;
+            cloudSyncString.select();
+            document.execCommand('copy');
+            alert("Database Sync package token generated and copied directly to clipboard! Send this string code layout to your target phone device.");
+        });
+
+        btnImportCloud.addEventListener('click', () => {
+            const rawToken = cloudSyncString.value.trim();
+            if(!rawToken) { alert("Please paste the sync string package generated by your laptop here first."); return; }
+            try {
+                const parsedJSON = JSON.parse(decodeURIComponent(escape(atob(rawToken))));
+                if(confirm("Force sync database? This completely reconciles and matches this device records to match your imported file payload data exactly!")) {
+                    novelStorage = parsedJSON.novels || [];
+                    rantStorage = parsedJSON.rants || [];
+                    rankingsStorage = parsedJSON.rankings || { novels: [], shous: [], gongs: [] };
+                    
+                    localStorage.setItem('novels', JSON.stringify(novelStorage));
+                    localStorage.setItem('rants', JSON.stringify(rantStorage));
+                    localStorage.setItem('master_rankings', JSON.stringify(rankingsStorage));
+                    
+                    if(parsedJSON.userNickname) localStorage.setItem('userNickname', parsedJSON.userNickname);
+                    if(parsedJSON.userUsername) localStorage.setItem('userUsername', parsedJSON.userUsername);
+                    if(parsedJSON.userAvatar) localStorage.setItem('userAvatar', parsedJSON.userAvatar);
+                    if(parsedJSON.pavilionUser) localStorage.setItem('pavilion_user', parsedJSON.pavilionUser);
+
+                    syncProfileUI();
+                    renderSubsectionsShelf();
+                    generateRankingsInputs();
+                    renderRantFeed();
+                    if(localStorage.getItem('pavilion_user')) {
+                        sessionBadgeStatus.textContent = `Active Session: ${localStorage.getItem('pavilion_user')} ✅`;
+                    }
+                    alert("Sync pipeline execution successful! Device updated instantly.");
+                    cloudSyncString.value = '';
+                }
+            } catch(err) {
+                alert("Invalid Sync validation package token structure. Verify string layout formatting structure and re-paste.");
+            }
+        });
+
+        // --- Quotes Multi-Rows Managers ---
+        addQuoteRowBtn.addEventListener('click', () => {
+            const row = document.createElement('div');
+            row.className = 'quote-row-container';
+            row.innerHTML = `
+                <input type="text" class="quote-input-row" placeholder="Enter an amazing line...">
+                <button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button>
+            `;
+            quotesWrapperBox.appendChild(row);
+        });
+
+        window.removeQuoteLine = function(element) {
+            if(quotesWrapperBox.querySelectorAll('.quote-row-container').length > 1) {
+                element.parentElement.remove();
+            } else {
+                element.parentElement.querySelector('input').value = '';
+            }
+        };
+
+        // --- Profile State Systems ---
+        function syncProfileUI() {
+            rantAvatar.textContent = localStorage.getItem('userAvatar') || '🌸';
+            rantNickname.textContent = localStorage.getItem('userNickname') || 'Danmei Lover';
+            rantUsername.textContent = localStorage.getItem('userUsername') || '@cultivator_reading';
+        }
+        toggleProfileBtn.addEventListener('click', () => {
+            editNicknameInput.value = rantNickname.textContent;
+            editUsernameInput.value = rantUsername.textContent;
+            editAvatarSelect.value = rantAvatar.textContent;
+            profileDrawer.style.display = (profileDrawer.style.display === 'block') ? 'none' : 'block';
+        });
+        cancelProfileBtn.addEventListener('click', () => profileDrawer.style.display = 'none');
+        saveProfileBtn.addEventListener('click', () => {
+            let nick = editNicknameInput.value.trim() || 'Danmei Lover';
+            let user = editUsernameInput.value.trim() || '@cultivator_reading';
+            let avatar = editAvatarSelect.value;
+            if (user && !user.startsWith('@')) user = '@' + user;
+            
+            localStorage.setItem('userNickname', nick);
+            localStorage.setItem('userUsername', user);
+            localStorage.setItem('userAvatar', avatar);
+            
+            syncProfileUI();
+            profileDrawer.style.display = 'none';
+            renderRantFeed();
+        });
+
+        // --- Form Action Add & Edit Interceptor ---
+        novelMasterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const quotes = [];
+            document.querySelectorAll('.quote-input-row').forEach(i => { if(i.value.trim()) quotes.push(i.value.trim()); });
+
+            const title = document.getElementById('novel-title').value.trim();
+            const author = document.getElementById('novel-author').value.trim();
+            const cover = document.getElementById('novel-cover').value.trim() || 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150';
+            const status = document.getElementById('novel-status').value;
+            const chapter = document.getElementById('novel-chapter').value.trim() || '0';
+            const rating = document.getElementById('novel-rating').value;
+            const start = document.getElementById('novel-start').value;
+            const finish = document.getElementById('novel-finish').value;
+            const tags = document.getElementById('novel-tags').value.trim();
+
+            if (editTargetId.value) {
+                const targetId = Number(editTargetId.value);
+                const idx = novelStorage.findIndex(b => b.id === targetId);
+                if (idx !== -1) {
+                    novelStorage[idx] = { id: targetId, title, author, cover, status, chapter, rating, start, finish, tags, quotes };
+                }
+                clearFormEditState();
+            } else {
+                const item = { id: Date.now(), title, author, cover, status, chapter, rating, start, finish, tags, quotes };
+                novelStorage.push(item);
+            }
+
+            localStorage.setItem('novels', JSON.stringify(novelStorage));
+            novelMasterForm.reset();
+            quotesWrapperBox.innerHTML = `<div class="quote-row-container"><input type="text" class="quote-input-row" placeholder="Enter an amazing line..."><button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button></div>`;
+            renderSubsectionsShelf();
+        });
+
+        // --- Load Book into Form for Inline Editing ---
+        window.loadNovelToForm = function(uniqueId) {
+            const book = novelStorage.find(b => b.id === uniqueId);
+            if (!book) return;
+
+            formHeaderTitle.textContent = `📝 Modifying: ${book.title}`;
+            formSubmitBtn.textContent = "Update Entry Details";
+            cancelEditBtn.style.display = "inline-block";
+            editTargetId.value = book.id;
+
+            document.getElementById('novel-title').value = book.title;
+            document.getElementById('novel-author').value = book.author;
+            document.getElementById('novel-cover').value = book.cover === 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150' ? '' : book.cover;
+            document.getElementById('novel-status').value = book.status;
+            document.getElementById('novel-chapter').value = book.chapter;
+            document.getElementById('novel-rating').value = book.rating;
+            document.getElementById('novel-start').value = book.start || '';
+            document.getElementById('novel-finish').value = book.finish || '';
+            document.getElementById('novel-tags').value = book.tags || '';
+
+            quotesWrapperBox.innerHTML = '';
+            if (book.quotes && book.quotes.length > 0) {
+                book.quotes.forEach(q => {
+                    const row = document.createElement('div');
+                    row.className = 'quote-row-container';
+                    row.innerHTML = `
+                        <input type="text" class="quote-input-row" value="${q}" placeholder="Enter an amazing line...">
+                        <button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button>
+                    `;
+                    quotesWrapperBox.appendChild(row);
+                });
+            } else {
+                quotesWrapperBox.innerHTML = `<div class="quote-row-container"><input type="text" class="quote-input-row" placeholder="Enter an amazing line..."><button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button></div>`;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        cancelEditBtn.addEventListener('click', clearFormEditState);
+
+        function clearFormEditState() {
+            formHeaderTitle.textContent = "🗂️ Add New Novel Entry";
+            formSubmitBtn.textContent = "Save Novel Entry";
+            cancelEditBtn.style.display = "none";
+            editTargetId.value = "";
+            novelMasterForm.reset();
+            quotesWrapperBox.innerHTML = `<div class="quote-row-container"><input type="text" class="quote-input-row" placeholder="Enter an amazing line..."><button type="button" class="btn-remove-row" onclick="removeQuoteLine(this)">×</button></div>`;
+        }
+
+        // --- Segmented Subsections Renderer ---
+        function renderSubsectionsShelf() {
+            shelfReading.innerHTML = ''; shelfTbr.innerHTML = ''; shelfCompleted.innerHTML = '';
+            let counts = { Reading: 0, TBR: 0, Completed: 0 };
+
+            novelStorage.forEach((book) => {
+                const card = document.createElement('div');
+                card.className = 'novel-list-card';
+                
+                let tagsHTML = book.tags ? `<div class="novel-tags-display">${book.tags.split(',').map(t => `<span>#${t.trim()}</span>`).join(' ')}</div>` : '';
+                let quotesHTML = (book.quotes && book.quotes.length > 0) ? `<div class="novel-quotes-block">${book.quotes.map(q => `<p>"${q}"</p>`).join('')}</div>` : '';
+                let dateDisplay = book.start ? `<div style="font-size:0.78rem; color:var(--text-placeholder); margin-top:2px;">Logged: ${book.start}${book.finish ? ` → ${book.finish}` : ''}</div>` : '';
+
+                card.innerHTML = `
+                    <img class="novel-list-cover" src="${book.cover}" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150'">
+                    <div class="novel-list-details">
+                        <div class="novel-list-title">${book.title}</div>
+                        <div class="novel-list-author">by ${book.author}</div>
+                        <div class="meta-badges-row">
+                            <span class="shelf-badge">Ch. ${book.chapter}</span>
+                            ${book.rating ? `<span class="shelf-badge" style="background:#fff8e3; border-color:#f0e4c2;">${book.rating}</span>` : ''}
+                        </div>
+                        ${dateDisplay}${tagsHTML}${quotesHTML}
+                    </div>
+                    <div class="card-management-group">
+                        <button class="btn-card-action btn-card-edit" title="Edit Entry Details" onclick="loadNovelToForm(${book.id})">✏️</button>
+                        <button class="btn-card-action btn-card-purge" title="Delete Entry Profile" onclick="deleteNovelEntry(${book.id})">×</button>
+                    </div>
+                `;
+
+                if(book.status === 'Reading') { shelfReading.appendChild(card); counts.Reading++; }
+                else if(book.status === 'TBR') { shelfTbr.appendChild(card); counts.TBR++; }
+                else if(book.status === 'Completed') { shelfCompleted.appendChild(card); counts.Completed++; }
+            });
+
+            if(!counts.Reading) shelfReading.innerHTML = '<p class="field-sublabel">No novels currently being read.</p>';
+            if(!counts.TBR) shelfTbr.innerHTML = '<p class="field-sublabel">TBR list empty.</p>';
+            if(!counts.Completed) shelfCompleted.innerHTML = '<p class="field-sublabel">No completed entries loaded yet.</p>';
+        }
+
+        window.deleteNovelEntry = function(uniqueId) {
+            if(confirm("Delete this novel track profile entirely?")) {
+                if (Number(editTargetId.value) === uniqueId) clearFormEditState();
+                novelStorage = novelStorage.filter(b => b.id !== uniqueId);
+                localStorage.setItem('novels', JSON.stringify(novelStorage));
+                renderSubsectionsShelf();
+            }
+        };
+
+        // --- Top 5 Master Rankings Input Generation Core ---
+        function generateRankingsInputs() {
+            buildRankRows(tierNovelsContainer, 'novel', rankingsStorage.novels);
+            buildRankRows(tierShousContainer, 'shou', rankingsStorage.shous);
+            buildRankRows(tierGongsContainer, 'gong', rankingsStorage.gongs);
+        }
+
+        function buildRankRows(container, type, savedArray) {
+            container.innerHTML = '';
+            for(let i = 1; i <= 5; i++) {
+                const val = savedArray[i-1] || '';
+                const row = document.createElement('div');
+                row.className = 'ranking-input-row';
+                row.innerHTML = `
+                    <span class="ranking-num">${i}</span>
+                    <input type="text" class="rank-input-${type}" data-index="${i-1}" value="${val}" placeholder="Tier assignment ${i}...">
+                `;
+                container.appendChild(row);
+            }
+        }
+
+        saveRankingsBtn.addEventListener('click', () => {
+            rankingsStorage.novels = Array.from(document.querySelectorAll('.rank-input-novel')).map(i => i.value.trim());
+            rankingsStorage.shous = Array.from(document.querySelectorAll('.rank-input-shou')).map(i => i.value.trim());
+            rankingsStorage.gongs = Array.from(document.querySelectorAll('.rank-input-gong')).map(i => i.value.trim());
+            
+            localStorage.setItem('master_rankings', JSON.stringify(rankingsStorage));
+            alert('Rankings safely locked in!');
+        });
+
+        // --- Rants Space Thread Hub Pipeline ---
+        function renderRantFeed() {
+            rantFeedDisplay.innerHTML = '';
+            if(!rantStorage.length) {
+                rantFeedDisplay.innerHTML = '<p class="field-sublabel" style="text-align:center; margin-top:20px;">Timeline quiet. Sound off above!</p>';
+                return;
+            }
+            rantStorage.forEach(rant => {
+                const post = document.createElement('div');
+                post.className = 'rant-post-card';
+                const postIcon = rant.avatar ? rant.avatar : '🌸';
+                post.innerHTML = `
+                    <div style="font-size:0.82rem; margin-bottom:4px;">
+                        <span class="post-avatar-tag">${postIcon}</span><strong>${rant.nickname}</strong> 
+                        <span style="color:var(--text-placeholder); font-size:0.75rem;">${rant.username}</span>
+                    </div>
+                    <p style="white-space:pre-wrap; font-size:0.9rem; line-height:1.4; padding-left: 22px;">${rant.text}</p>
+                    <div class="rant-post-meta">${rant.timeString}</div>
+                `;
+                rantFeedDisplay.appendChild(post);
+            });
+        }
+
+        rantSubmissionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = rantTextarea.value.trim();
+            if(!text) return;
+
+            const timeString = new Date().toLocaleString([], {hour: '2-digit', minute:'2-digit', month:'short', day:'numeric'});
+            rantStorage.unshift({
+                text, timeString,
+                avatar: localStorage.getItem('userAvatar') || '🌸',
+                nickname: localStorage.getItem('userNickname') || 'Danmei Lover',
+                username: localStorage.getItem('userUsername') || '@cultivator_reading'
+            });
+            localStorage.setItem('rants', JSON.stringify(rantStorage));
+            rantTextarea.value = '';
+            renderRantFeed();
+        });
+
+        // --- Runtime Boot Trigger ---
+        syncProfileUI();
+        renderSubsectionsShelf();
+        generateRankingsInputs();
+        renderRantFeed();
+    </script>
+
+</body></html>
